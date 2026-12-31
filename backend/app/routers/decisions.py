@@ -28,6 +28,7 @@ class DecisionCreate(BaseModel):
 
 
 @router.get("/")
+@router.get("")
 async def list_decisions(
     limit: int = 50,
     offset: int = 0,
@@ -62,6 +63,7 @@ async def list_decisions(
 
 
 @router.post("/")
+@router.post("")
 async def create_decision(decision: DecisionCreate):
     """
     Record a human decision on a flagged insight.

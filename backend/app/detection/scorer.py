@@ -7,9 +7,6 @@ combined scores back to the database.
 
 import json
 from app.database import sqlite_session
-from app.detection.rules_engine import run_rules_engine
-from app.detection.isolation_forest import run_isolation_forest
-from app.detection.graph_community import run_graph_community_detection
 
 
 # Layer weights for combining scores
@@ -29,6 +26,12 @@ def run_full_detection_pipeline():
 
     # Load data from SQLite
     with sqlite_session() as conn:
+        cursor = conn.execute("SELECT COUNT(*) FROM claims WHERE anomaly_score > 0")
+        scored_count = cursor.fetchone()[0]
+        if scored_count > 0:
+            print(f"Anomaly scores already computed ({scored_count} claims scored). Skipping pipeline.")
+            return
+
         claims = [dict(row) for row in conn.execute("SELECT * FROM claims").fetchall()]
         policies = [dict(row) for row in conn.execute("SELECT * FROM policies").fetchall()]
         hospitals = [dict(row) for row in conn.execute("SELECT * FROM hospitals").fetchall()]
@@ -41,14 +44,17 @@ def run_full_detection_pipeline():
 
     # Layer 1: Rules Engine
     print("  Layer 1: Rules engine...")
+    from app.detection.rules_engine import run_rules_engine
     rules_scores = run_rules_engine(claims, policies)
 
     # Layer 2: Isolation Forest
     print("  Layer 2: Isolation Forest...")
+    from app.detection.isolation_forest import run_isolation_forest
     iforest_scores = run_isolation_forest(claims, policies)
 
     # Layer 3: Graph/Louvain Community Detection
     print("  Layer 3: Graph/Louvain community detection...")
+    from app.detection.graph_community import run_graph_community_detection
     graph_scores = run_graph_community_detection(claims, hospitals, garages, agents)
 
     # Combine scores

@@ -1,6 +1,6 @@
 # AI_ML.md
 
-## Ask ClaimLens agent chain
+## Ask GoodMan agent chain
 ```
 Steps:  router → planner → SQL writer → guard → verifier → narrator
 Input:  natural-language question from user

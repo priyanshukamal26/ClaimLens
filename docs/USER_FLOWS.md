@@ -1,6 +1,6 @@
 # USER_FLOWS.md — Core User Journeys
 
-ClaimLens Nexus is designed for two primary user personas:
+GoodMan Nexus is designed for two primary user personas:
 1. **The Executive/Director**: Needs high-level portfolio oversight, regulatory context, and daily briefings.
 2. **The Fraud Investigator/Reviewer**: Needs a prioritized queue, deep-dive anomaly explanations, and a fast decision-making workflow.
 
@@ -33,12 +33,12 @@ ClaimLens Nexus is designed for two primary user personas:
 
 ---
 
-## Flow 3: The Ad-Hoc Data Request (Ask ClaimLens)
+## Flow 3: The Ad-Hoc Data Request (Ask GoodMan)
 
 **Goal:** Answer a specific business question without writing SQL or waiting for a data team.
 
 1. **Trigger**: An executive asks the investigator: "Which hospitals in Maharashtra have the highest anomaly rates?"
-2. **Query Interface**: The investigator opens **Ask ClaimLens** (`/app/ask`).
+2. **Query Interface**: The investigator opens **Ask GoodMan** (`/app/ask`).
 3. **Natural Language Input**: They type: "Show me the top 5 hospitals in Maharashtra by average anomaly score."
 4. **LLM Processing**: The system routes the question to the LLM, generates the SQL, passes it through the `sqlglot` Guard, and executes it against the read-only DuckDB analytics layer.
 5. **Result & Narration**: The investigator receives a natural language answer ("The top 5 hospitals are..."), alongside a data table and the exact SQL used to generate the result.

@@ -42,8 +42,8 @@ The frontend is a React + Vite Single Page Application (SPA) utilizing `react-ro
   - Action buttons: Investigate, Dismiss (writes to SQLite Decision Log).
   - Toast notifications for action feedback.
 
-### 3. Ask ClaimLens (`/app/ask`)
-- **Component**: `AskClaimLens.jsx`
+### 3. Ask GoodMan (`/app/ask`)
+- **Component**: `AskGoodMan.jsx`
 - **Purpose**: Natural Language to SQL interface for ad-hoc querying.
 - **Key Features**:
   - Chat interface.

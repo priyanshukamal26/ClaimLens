@@ -12,12 +12,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- Paths ---
+import shutil
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+SOURCE_DATA_DIR = BASE_DIR / "data"
+
 if os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
     DATA_DIR = Path("/tmp/claimlens_data")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    # Copy pre-seeded databases to /tmp for read/write access and instant cold-start
+    for db_name in ["claimlens.db", "analytics.duckdb"]:
+        src = SOURCE_DATA_DIR / db_name
+        dest = DATA_DIR / db_name
+        if src.exists() and not dest.exists():
+            shutil.copy2(src, dest)
 else:
-    DATA_DIR = Path(os.getenv("DATA_DIR", str(BASE_DIR / "data")))
-DATA_DIR.mkdir(parents=True, exist_ok=True)
+    DATA_DIR = Path(os.getenv("DATA_DIR", str(SOURCE_DATA_DIR)))
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 SQLITE_DB_PATH = DATA_DIR / "claimlens.db"
 DUCKDB_PATH = DATA_DIR / "analytics.duckdb"
@@ -40,7 +51,7 @@ GROQ_RATE_LIMIT_RPM = 30
 GROQ_RATE_LIMIT_RPD = 1000
 
 # --- Application ---
-APP_NAME = "ClaimLens Nexus"
+APP_NAME = "ClaimLens"
 APP_VERSION = "0.1.0"
 DEBUG = os.getenv("DEBUG", "true").lower() == "true"
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000").split(",")

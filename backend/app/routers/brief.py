@@ -90,7 +90,7 @@ async def get_morning_brief():
     loss_ratio = kpi_data.get("loss_ratio", 0)
 
     summary = (
-        f"Good morning. As of today, ClaimLens Nexus is monitoring "
+        f"Good morning. As of today, ClaimLens is monitoring "
         f"{kpi_data.get('total_policies', 0):,} policies with "
         f"{kpi_data.get('total_claims', 0):,} claims processed. "
         f"The current loss ratio stands at {loss_ratio:.1f}%, "

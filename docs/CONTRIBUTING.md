@@ -1,6 +1,6 @@
 # CONTRIBUTING.md — AI Agent & Developer Guide
 
-Welcome to the ClaimLens Nexus project. Whether you are a human developer or an AI Coding Agent, this guide dictates how you interact with the codebase.
+Welcome to the GoodMan Nexus project. Whether you are a human developer or an AI Coding Agent, this guide dictates how you interact with the codebase.
 
 ## The Universal Rule
 

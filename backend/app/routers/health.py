@@ -7,4 +7,4 @@ router = APIRouter()
 
 @router.get("/health")
 async def health_check():
-    return {"status": "healthy", "service": "ClaimLens Nexus"}
+    return {"status": "healthy", "service": "ClaimLens"}

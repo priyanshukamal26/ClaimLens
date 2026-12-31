@@ -1,10 +1,10 @@
 # ERRORS_EDGE_CASES.md — Error Handling & Edge Cases
 
-ClaimLens Nexus anticipates and handles several critical edge cases gracefully, particularly around LLM interactions and data loading.
+GoodMan Nexus anticipates and handles several critical edge cases gracefully, particularly around LLM interactions and data loading.
 
 ## 1. LLM API Failures (Rate Limits, Downtime)
 **Scenario**: The primary LLM provider (Groq) throws a 429 Rate Limit or 503 Service Unavailable error.
-**Handling**: The `Ask ClaimLens` agent chain implements a 4-stage fallback (`app/agent/chain.py`):
+**Handling**: The `Ask GoodMan` agent chain implements a 4-stage fallback (`app/agent/chain.py`):
 1. Groq (Primary)
 2. Gemini (Secondary)
 3. Semantic Cache (Local lookup of similar past questions)
@@ -26,7 +26,7 @@ The backend catches this error, logs the attempt, and returns a sanitized 400 Ba
 
 ## 5. Missing Environment Variables
 **Scenario**: The user boots the app without setting `GROQ_API_KEY`.
-**Handling**: The backend falls back gracefully. Standard analytics and anomaly queues continue to function normally. The `Ask ClaimLens` feature will immediately trigger the fallback chain, utilizing the Template system for Golden Queries without crashing the server.
+**Handling**: The backend falls back gracefully. Standard analytics and anomaly queues continue to function normally. The `Ask GoodMan` feature will immediately trigger the fallback chain, utilizing the Template system for Golden Queries without crashing the server.
 
 ## 6. Frontend Loading States
 **Scenario**: Complex DuckDB queries take >1 second to return.

@@ -1,6 +1,6 @@
 # FRONTEND.md — Frontend Architecture & Design System
 
-The ClaimLens Nexus frontend is a React + Vite Single Page Application (SPA).
+The GoodMan Nexus frontend is a React + Vite Single Page Application (SPA).
 
 ## Technology Stack
 - **Framework**: React 18, Vite
@@ -24,7 +24,7 @@ frontend/
 │       ├── LandingPage.jsx
 │       ├── ExecutiveOverview.jsx
 │       ├── ReviewQueue.jsx
-│       ├── AskClaimLens.jsx
+│       ├── AskGoodMan.jsx
 │       ├── DecisionLog.jsx
 │       └── MorningBrief.jsx
 ```

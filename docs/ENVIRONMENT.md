@@ -23,7 +23,7 @@ DEBUG=true
 # Allowed CORS origins
 CORS_ORIGINS=http://localhost:5173
 
-# LLM API Keys (Required for Ask ClaimLens live queries)
+# LLM API Keys (Required for Ask GoodMan live queries)
 GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL_ID=llama-3.1-8b-instant
 
@@ -67,7 +67,7 @@ export default defineConfig({
 ## 3. Database Management
 
 The databases are stored in `backend/data/`:
-- `claimlens.db`: SQLite operational store (safe to view with any SQLite browser)
+- `GoodMan.db`: SQLite operational store (safe to view with any SQLite browser)
 - `analytics.duckdb`: DuckDB analytics layer
 
 **Resetting the system:**

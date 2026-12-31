@@ -1,9 +1,9 @@
-# DATABASE.md — ClaimLens Nexus Schema & Architecture
+# DATABASE.md — GoodMan Nexus Schema & Architecture
 
 ## Dual-Database Architecture
 
 ```
-SQLite (claimlens.db)          DuckDB (analytics.duckdb)
+SQLite (GoodMan.db)          DuckDB (analytics.duckdb)
 ├── Operational store           ├── Read-only analytics layer
 ├── Handles writes (decisions)  ├── No writes post-load
 ├── WAL mode, FK enforcement    ├── External access DISABLED

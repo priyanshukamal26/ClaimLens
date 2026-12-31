@@ -1,7 +1,7 @@
 # UI_UX_DESIGN_SYSTEM.md
 
 ## Scope and a copyright note
-The request was to "clone" wise.com. **This documents an original design system inspired by Wise's publicly documented visual language (color roles, type roles, radius/elevation system) — not a literal clone.** Wise's actual site code, copy, logo, illustrations, and proprietary "Wise Sans" typeface are their IP and are not reproduced here. What's reused is the *pattern* (a restrained single-accent color system, a two-typeface role split, pill/rounded-card geometry) applied to ClaimLens Nexus's own content and its own insurance-analytics subject matter, with a free substitute typeface. This is the same relationship a design brief has to "in the style of a Scandinavian fintech" — a direction, not a copy.
+The request was to "clone" wise.com. **This documents an original design system inspired by Wise's publicly documented visual language (color roles, type roles, radius/elevation system) — not a literal clone.** Wise's actual site code, copy, logo, illustrations, and proprietary "Wise Sans" typeface are their IP and are not reproduced here. What's reused is the *pattern* (a restrained single-accent color system, a two-typeface role split, pill/rounded-card geometry) applied to GoodMan Nexus's own content and its own insurance-analytics subject matter, with a free substitute typeface. This is the same relationship a design brief has to "in the style of a Scandinavian fintech" — a direction, not a copy.
 Go to wise.com and prepare an exact section, detailed copy, but for our website. Just content change.
 
 ## Design tokens
@@ -42,7 +42,7 @@ Elevation: a single 1px ring (var(--line)), not a soft blur shadow — this is t
 ## Design plan (per frontend-design process: plan → review against brief → build)
 **Color:** canvas #EEF4E8, surface #FFFFFF, ink #10130E, brand-lime #9FE870, forest #163300, sage-tint #E2F6D5.
 **Type:** Inter 900 for display, Inter 600 for UI labels/body-emphasis, Inter 400 for body copy.
-**Layout:** left-aligned content, bold hero KPI band up top (the one place boldness is spent), then a calm two-column body — review queue + chart on the left, Ask ClaimLens + Decision Log + external context on the right. Not a symmetric SaaS-card grid — the KPI band is visually heavier than everything below it, on purpose.
+**Layout:** left-aligned content, bold hero KPI band up top (the one place boldness is spent), then a calm two-column body — review queue + chart on the left, Ask GoodMan + Decision Log + external context on the right. Not a symmetric SaaS-card grid — the KPI band is visually heavier than everything below it, on purpose.
 **Principles:** one accent color used sparingly and consistently (never recolored per status — status uses its own muted, separate palette); insight vs. decision is a *visual* system, not just a badge — insights live in lime/amber, decisions live in a visually distinct log with its own treatment; numbers are the hero, not chrome around them.
 
 **Self-check against the generic-AI-design defaults** (per frontend-design skill): avoided warm-cream+terracotta, avoided all-caps eyebrows and em-dash labels, avoided uniform SaaS-card-kit shadows (used the ring-border approach instead), avoided arrow-suffixed CTAs. The dominant canvas is light, not dark-with-acid-accent, which keeps this out of that specific AI-design tell despite using a bright green accent.
@@ -52,11 +52,11 @@ Elevation: a single 1px ring (var(--line)), not a soft blur shadow — this is t
 - **Badge** — pill-shaped, two variants: `insight` (amber) and `decision` (forest/lime), never interchangeable
 - **Data table row** — ranked review queue, with an inline anomaly-score mini-bar
 - **Tabs** — line-of-business filter on the trend chart
-- **Search/query input** — Ask ClaimLens bar, pill-shaped, lime focus ring
+- **Search/query input** — Ask GoodMan bar, pill-shaped, lime focus ring
 - **Card** — white surface, 1px ring, 24px radius, used for every content block
 - **Log entry** — Decision Log strip, visually distinct from insight badges (forest background, not lime) to keep the insight/decision line legible at a glance
 
 ## PENDING — cannot be documented without the original plan
 Exact 8-page inventory, component-level states beyond what's modeled in the dashboard concept, exact responsive breakpoints named in the original plan.
 
-See the published dashboard concept for this system applied to real ClaimLens Nexus content (Executive Overview page).
+See the published dashboard concept for this system applied to real GoodMan Nexus content (Executive Overview page).

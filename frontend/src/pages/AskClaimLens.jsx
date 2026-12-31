@@ -57,7 +57,7 @@ export default function AskClaimLens() {
       <div style={{ marginBottom: 24 }}>
         <h1 className="text-heading" style={{ fontSize: 28 }}>Ask ClaimLens</h1>
         <p className="text-body-light" style={{ fontSize: 14, marginTop: 4 }}>
-          Ask questions about the insurance data in plain English. Answers are insights, never decisions.
+          Ask questions about the insurance data in plain English. ClaimLens delivers insights, never decisions.
         </p>
       </div>
 

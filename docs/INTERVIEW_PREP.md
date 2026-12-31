@@ -1,11 +1,11 @@
 # INTERVIEW_PREP.md — Hackathon Judge Q&A & Demo Flow
 
-This document prepares you for presenting ClaimLens Nexus to hackathon judges. It covers the optimal demo flow and answers to likely technical questions.
+This document prepares you for presenting GoodMan Nexus to hackathon judges. It covers the optimal demo flow and answers to likely technical questions.
 
 ## The Demo Flow (3-4 Minutes)
 
 **1. The Hook (30 seconds)**
-- Open on the **Landing Page**. "Insurance fraud costs billions, but existing detection systems are rigid rule engines that flag too much or too little. Meet ClaimLens Nexus."
+- Open on the **Landing Page**. "Insurance fraud costs billions, but existing detection systems are rigid rule engines that flag too much or too little. Meet GoodMan Nexus."
 - Click "Enter Application".
 
 **2. Executive Overview (45 seconds)**
@@ -21,8 +21,8 @@ This document prepares you for presenting ClaimLens Nexus to hackathon judges. I
 - Click "Investigate" and show the green toast notification.
 - Immediately switch to **Decision Log**. Show that the decision appears instantly. Mention the architectural choice: "Analytics runs on DuckDB for speed, but operational decisions write to SQLite for immediate consistency and auditability. Insight ≠ Decision."
 
-**4. Ask ClaimLens & Security (45 seconds)**
-- Go to **Ask ClaimLens**.
+**4. Ask GoodMan & Security (45 seconds)**
+- Go to **Ask GoodMan**.
 - Click one of the Golden Queries (e.g., "Which hospitals have the highest anomaly rates?").
 - While it types, explain: "This is a Natural Language to SQL engine. But we built it securely. The LLM's SQL is parsed into an Abstract Syntax Tree by `sqlglot` and checked against a strict allowlist. It physically cannot drop tables or exfiltrate data."
 

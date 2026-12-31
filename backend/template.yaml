@@ -1,0 +1,44 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ClaimLens Nexus - FastAPI Backend deployed on AWS Lambda
+
+Globals:
+  Function:
+    Timeout: 60
+    MemorySize: 1024
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+
+Resources:
+  ClaimLensBackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: app.main.handler
+      Role: arn:aws:iam::606114585568:role/ClaimLensLambdaExecutionRole
+      Environment:
+        Variables:
+          GROQ_API_KEY: "" # Set via AWS Secrets Manager / SSM Parameter Store or SAM parameter
+          GROQ_MODEL_ID: qwen/qwen3.8-27b
+          DYNAMODB_TABLE: claimlens-claims
+          DYNAMODB_DECISIONS_TABLE: claimlens-decision-logs
+          DEBUG: "false"
+          CORS_ORIGINS: "*"
+      FunctionUrlConfig:
+        AuthType: NONE
+        Cors:
+          AllowOrigins:
+            - '*'
+          AllowMethods:
+            - '*'
+          AllowHeaders:
+            - '*'
+
+Outputs:
+  FunctionUrl:
+    Description: Lambda Function URL for ClaimLens FastAPI Backend
+    Value: !GetAtt ClaimLensBackendFunctionUrl.FunctionUrl
+  FunctionArn:
+    Description: Lambda Function ARN
+    Value: !GetAtt ClaimLensBackendFunction.Arn

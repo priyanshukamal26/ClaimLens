@@ -19,7 +19,7 @@ The UI is designed to be as flat as possible, minimizing modal fatigue. However,
 - This is an intentional UX decision to allow investigators to rapidly process claims without repeatedly opening and closing modals.
 
 ## 3. SQL Transparency View (Collapsible)
-**Location**: `AskClaimLens.jsx`
+**Location**: `AskGoodMan.jsx`
 **Trigger**: Expanding the "View generated SQL" section beneath an LLM response.
 **Behavior**:
 - Inline accordion expansion.

@@ -20,7 +20,7 @@
 ## Ready-to-copy next-session prompt
 
 ```
-You are continuing work on ClaimLens Nexus. The core MVP (backend + frontend) is 100% complete and fully documented. 
+You are continuing work on GoodMan Nexus. The core MVP (backend + frontend) is 100% complete and fully documented. 
 
 First read:
 - docs/MASTER.md

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, Navigate, Link } from 'react-router-dom'
 import { LayoutDashboard, ShieldAlert, MessageSquareText, BookCheck, Sun } from 'lucide-react'
 import ExecutiveOverview from './pages/ExecutiveOverview.jsx'
 import ReviewQueue from './pages/ReviewQueue.jsx'
@@ -18,18 +18,20 @@ function Sidebar() {
   return (
     <nav className="sidebar">
       <div style={{ padding: '0 24px', marginBottom: 40 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{
-            width: 32, height: 32, borderRadius: '50%',
-            background: 'var(--color-brand-lime)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 900, fontSize: 14, color: 'var(--color-forest)',
-          }}>CL</div>
-          <div>
-            <div style={{ fontWeight: 800, fontSize: 16, color: 'white' }}>ClaimLens</div>
-            <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', fontWeight: 500 }}>Nexus</div>
-          </div>
-        </div>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none', cursor: 'pointer' }}>
+          <img 
+            src="/goodman_logo.png" 
+            alt="ClaimLens Logo" 
+            style={{ 
+              height: 38, 
+              width: 'auto', 
+              borderRadius: 6, 
+              background: '#ffffff',
+              padding: '2px 8px',
+              objectFit: 'contain'
+            }} 
+          />
+        </Link>
       </div>
       {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
         <NavLink

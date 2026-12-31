@@ -1,10 +1,10 @@
 # AUTH_SECURITY.md — Security Posture
 
-ClaimLens Nexus takes security extremely seriously, particularly because it features an LLM capable of generating SQL that executes against a database. We employ a defense-in-depth strategy.
+GoodMan Nexus takes security extremely seriously, particularly because it features an LLM capable of generating SQL that executes against a database. We employ a defense-in-depth strategy.
 
 ## 1. Natural Language to SQL Security (SEC-001)
 
-The most critical security risk in the application is the `Ask ClaimLens` feature, where an LLM translates natural language into SQL.
+The most critical security risk in the application is the `Ask GoodMan` feature, where an LLM translates natural language into SQL.
 
 **The Threat:** An attacker could use prompt injection to trick the LLM into generating destructive SQL (e.g., `DROP TABLE`, `DELETE FROM`, or data exfiltration via `httpfs`).
 

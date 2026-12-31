@@ -1,12 +1,12 @@
 # ROADMAP.md — Future Work & Phased Expansion
 
-ClaimLens Nexus is currently at MVP state (Phase 1). This roadmap outlines the strategic direction for future iterations.
+GoodMan Nexus is currently at MVP state (Phase 1). This roadmap outlines the strategic direction for future iterations.
 
 ## Phase 1: The Hackathon MVP (Current)
 - [x] Dual-Database Architecture (SQLite + DuckDB)
 - [x] Synthetic Data Engine (Policies, Claims, Hospitals, Garages, Agents)
 - [x] 3-Layer Anomaly Detection (Rules, Isolation Forest, Graph/Louvain)
-- [x] Natural Language to SQL Agent (Ask ClaimLens)
+- [x] Natural Language to SQL Agent (Ask GoodMan)
 - [x] SQL Guardrail System (`sqlglot` allowlist)
 - [x] Executive Overview with Regulatory Context (IRDAI, PMFBY)
 - [x] Prioritized Review Queue & Decision Log
@@ -17,7 +17,7 @@ ClaimLens Nexus is currently at MVP state (Phase 1). This roadmap outlines the s
 - **Enhanced Entity Resolution**: Improve the graph community detection to handle fuzzy matching (e.g., misspelled hospital names, shared phone numbers).
 
 ## Phase 3: Advanced AI Capabilities (6 Months)
-- **Multi-Agent Orchestration**: Upgrade `Ask ClaimLens` to a true multi-agent system. Introduce a "Data Analyst Agent" for SQL generation and a "Compliance Agent" that reviews the results against IRDAI regulations before presenting them to the user.
+- **Multi-Agent Orchestration**: Upgrade `Ask GoodMan` to a true multi-agent system. Introduce a "Data Analyst Agent" for SQL generation and a "Compliance Agent" that reviews the results against IRDAI regulations before presenting them to the user.
 - **Explainable AI (XAI)**: Replace generic SHAP-style explanations with localized, plain-English narrations of *why* the Isolation Forest flagged a specific dimension.
 - **Document OCR Pipeline**: Integrate AWS Textract or Google Cloud Vision to extract structured data from uploaded PDF medical bills and cross-reference them against the claim data.
 

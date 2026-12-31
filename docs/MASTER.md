@@ -1,8 +1,8 @@
-# MASTER.md — ClaimLens Nexus
+# MASTER.md — GoodMan Nexus
 
 ## Project identity
 ```
-Project Name:          ClaimLens Nexus
+Project Name:          GoodMan Nexus
 Track:                 Track 2 — "Insurance Insight Nexus" problem statement
 Project Version:       1.0.0 (MVP Complete)
 Documentation Version: 2.0 (Post-Implementation)
@@ -12,7 +12,7 @@ Last Updated:          2026-09-22
 ```
 
 ## One-paragraph description
-ClaimLens Nexus is a cloud-native (AWS) insurance analytics platform built for the "Insurance Insight Nexus" hackathon track. It ingests synthetic Indian insurance data (policies, claims, hospitals, garages, agents), surfaces claims/premium/loss-ratio trends, flags unusual patterns via a three-layer anomaly-detection stack (rule engine + Isolation Forest + graph/Louvain community detection), and lets users ask natural-language questions through a guarded, multi-step LLM agent pipeline. Its defining design principle — treated as a first-class UX constraint, not a disclaimer — is that the system surfaces **insights**, never **decisions**: every anomaly is badged INSIGHT, decisions live in a separate auditable Decision Log, and this distinction is enforced end-to-end in the UI copy and data model.
+GoodMan Nexus is a cloud-native (AWS) insurance analytics platform built for the "Insurance Insight Nexus" hackathon track. It ingests synthetic Indian insurance data (policies, claims, hospitals, garages, agents), surfaces claims/premium/loss-ratio trends, flags unusual patterns via a three-layer anomaly-detection stack (rule engine + Isolation Forest + graph/Louvain community detection), and lets users ask natural-language questions through a guarded, multi-step LLM agent pipeline. Its defining design principle — treated as a first-class UX constraint, not a disclaimer — is that the system surfaces **insights**, never **decisions**: every anomaly is badged INSIGHT, decisions live in a separate auditable Decision Log, and this distinction is enforced end-to-end in the UI copy and data model.
 
 ## Problem being solved
 Insurance operations teams need faster, more legible ways to (a) see claims/premium/loss-ratio trends, (b) catch unusual claim patterns (fraud indicators) without hard-coding brittle rules, and (c) let non-technical stakeholders ask questions of the data in plain English — while keeping a clear line between "the system noticed X" and "a human decided Y," per the PS's explicit requirement.

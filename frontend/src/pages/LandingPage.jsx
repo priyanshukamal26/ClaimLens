@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldAlert, Activity, Globe, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ShieldAlert, Activity, Globe, CheckCircle2, ArrowRight, ExternalLink } from 'lucide-react';
 
 export default function LandingPage() {
   const navigate = useNavigate();
@@ -10,9 +10,12 @@ export default function LandingPage() {
       {/* 1. NAVBAR */}
       <nav className="landing-nav">
         <div className="nav-container">
-          <div className="nav-left">
-            <div className="brand-logo">CL</div>
-            <span className="brand-name">ClaimLens</span>
+          <div className="nav-left" style={{ cursor: 'pointer' }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+            <img 
+              src="/goodman_logo.png" 
+              alt="ClaimLens Logo" 
+              style={{ height: 36, width: 'auto', objectFit: 'contain' }} 
+            />
           </div>
           <div className="nav-center">
             <a href="#features">Features</a>
@@ -20,7 +23,7 @@ export default function LandingPage() {
             <a href="#security">Security</a>
           </div>
           <div className="nav-right">
-            <button className="nav-link-btn">Log in</button>
+            <button className="nav-link-btn" onClick={() => navigate('/app/overview')}>Log in</button>
             <button className="nav-cta-btn" onClick={() => navigate('/app/overview')}>
               Go to Dashboard
             </button>
@@ -36,14 +39,16 @@ export default function LandingPage() {
               Fraud detection for here, there and everywhere.
             </h1>
             <p className="hero-subtitle">
-              ClaimLens Nexus uses a 3-layer anomaly detection pipeline to surface insights. Never decisions. 
+              ClaimLens uses a 3-layer anomaly detection pipeline to surface insights. Never decisions. 
               Join the modern standard for Indian insurance analytics.
             </p>
             <div className="hero-actions">
               <button className="primary-btn" onClick={() => navigate('/app/overview')}>
                 See it in action
               </button>
-              <button className="secondary-btn">Read the docs</button>
+              <a href="#architecture" className="secondary-btn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+                Read the docs
+              </a>
             </div>
           </div>
           <div className="hero-widget-container">
@@ -133,11 +138,11 @@ export default function LandingPage() {
               writes the DuckDB SQL, verifies it against a strict allowlist, and narrates the results.
             </p>
             <ul className="feature-list">
-              <li><CheckCircle2 size={16} /> Groq (Llama 3) for speed</li>
+              <li><CheckCircle2 size={16} /> Groq (Llama 3 / Qwen) for speed</li>
               <li><CheckCircle2 size={16} /> Gemini 1.5 Pro fallback</li>
               <li><CheckCircle2 size={16} /> Strict SQL Guarding</li>
             </ul>
-            <button className="link-btn mt-6" style={{color: 'var(--color-brand-lime)', marginTop: 24}}>Explore the Architecture <ArrowRight size={16} /></button>
+            <button className="link-btn mt-6" style={{color: 'var(--color-brand-lime)', marginTop: 24}} onClick={() => navigate('/app/overview')}>Explore the Architecture <ArrowRight size={16} /></button>
           </div>
           <div className="highlight-image">
             <div className="mock-ui">
@@ -193,45 +198,112 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 7. FOOTER */}
+      {/* 7. REFINED FOOTER */}
       <footer className="landing-footer">
         <div className="footer-container">
-          <div className="footer-top">
-            <div className="footer-brand">
-              <div className="brand-logo small">CL</div>
-              <span className="brand-name">ClaimLens</span>
+          <div className="footer-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
+            <div className="footer-brand" style={{ cursor: 'pointer' }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+              <img 
+                src="/goodman_logo.png" 
+                alt="ClaimLens Logo" 
+                style={{ height: 38, width: 'auto', background: '#ffffff', padding: '4px 10px', borderRadius: 8, objectFit: 'contain' }} 
+              />
+            </div>
+            <div style={{ color: 'rgba(255,255,255,0.7)', fontSize: 14 }}>
+              Innovation Hackathon 2026 — Insurance Insight Nexus
             </div>
           </div>
-          <div className="footer-links">
+
+          <div className="footer-links" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 40, marginBottom: 48 }}>
+            {/* Makers Section */}
             <div className="link-column">
-              <h4>Company</h4>
-              <a href="#">About us</a>
-              <a href="#">Careers</a>
-              <a href="#">Press</a>
+              <h4 style={{ color: 'var(--color-brand-lime)', fontSize: 16, fontWeight: 700, marginBottom: 16 }}>
+                Project Makers
+              </h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {/* Priyanshu Kamal */}
+                <div style={{ background: 'rgba(255,255,255,0.05)', padding: '12px 14px', borderRadius: 8 }}>
+                  <div style={{ fontWeight: 600, color: '#ffffff', fontSize: 14, marginBottom: 6 }}>Priyanshu Kamal</div>
+                  <div style={{ display: 'flex', gap: 14, fontSize: 13 }}>
+                    <a href="https://github.com/priyanshukamal26/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.85)', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(255,255,255,0.2)', padding: '1px 5px', borderRadius: 4 }}>GH</span> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/priyanshukamal/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#38bdf8', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(56,189,248,0.2)', padding: '1px 5px', borderRadius: 4 }}>IN</span> LinkedIn
+                    </a>
+                  </div>
+                </div>
+
+                {/* Somya Vishnoi */}
+                <div style={{ background: 'rgba(255,255,255,0.05)', padding: '12px 14px', borderRadius: 8 }}>
+                  <div style={{ fontWeight: 600, color: '#ffffff', fontSize: 14, marginBottom: 6 }}>Somya Vishnoi</div>
+                  <div style={{ display: 'flex', gap: 14, fontSize: 13 }}>
+                    <a href="https://github.com/Somya-Vishnoi" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.85)', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(255,255,255,0.2)', padding: '1px 5px', borderRadius: 4 }}>GH</span> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/Somya-Vishnoi/" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#38bdf8', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(56,189,248,0.2)', padding: '1px 5px', borderRadius: 4 }}>IN</span> LinkedIn
+                    </a>
+                  </div>
+                </div>
+
+                {/* Aditya Kumar */}
+                <div style={{ background: 'rgba(255,255,255,0.05)', padding: '12px 14px', borderRadius: 8 }}>
+                  <div style={{ fontWeight: 600, color: '#ffffff', fontSize: 14, marginBottom: 6 }}>Aditya Kumar</div>
+                  <div style={{ display: 'flex', gap: 14, fontSize: 13 }}>
+                    <a href="https://github.com/kumaradi9508" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.85)', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(255,255,255,0.2)', padding: '1px 5px', borderRadius: 4 }}>GH</span> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/aditya958" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: '#38bdf8', textDecoration: 'none', margin: 0 }}>
+                      <span style={{ fontWeight: 700, fontSize: 11, background: 'rgba(56,189,248,0.2)', padding: '1px 5px', borderRadius: 4 }}>IN</span> LinkedIn
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            {/* Platform Navigation */}
             <div className="link-column">
-              <h4>Product</h4>
-              <a href="#">Executive Overview</a>
-              <a href="#">Review Queue</a>
-              <a href="#">Ask ClaimLens</a>
+              <h4 style={{ color: '#ffffff', fontSize: 16, fontWeight: 700, marginBottom: 16 }}>
+                Platform Modules
+              </h4>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <span style={{ cursor: 'pointer', color: 'rgba(255,255,255,0.75)', fontSize: 14 }} onClick={() => navigate('/app/overview')}>
+                  Executive Overview Dashboard
+                </span>
+                <span style={{ cursor: 'pointer', color: 'rgba(255,255,255,0.75)', fontSize: 14 }} onClick={() => navigate('/app/review')}>
+                  Anomaly Review Queue
+                </span>
+                <span style={{ cursor: 'pointer', color: 'rgba(255,255,255,0.75)', fontSize: 14 }} onClick={() => navigate('/app/ask')}>
+                  Ask ClaimLens (Natural Language AI)
+                </span>
+                <span style={{ cursor: 'pointer', color: 'rgba(255,255,255,0.75)', fontSize: 14 }} onClick={() => navigate('/app/decisions')}>
+                  Immutable Decision Log
+                </span>
+                <span style={{ cursor: 'pointer', color: 'rgba(255,255,255,0.75)', fontSize: 14 }} onClick={() => navigate('/app/brief')}>
+                  Executive Morning Brief
+                </span>
+              </div>
             </div>
+
+            {/* Tech Stack Highlights */}
             <div className="link-column">
-              <h4>Resources</h4>
-              <a href="#">Documentation</a>
-              <a href="#">Architecture</a>
-              <a href="#">Security</a>
-            </div>
-            <div className="link-column">
-              <h4>Legal</h4>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms of Service</a>
-              <a href="#">Cookie Policy</a>
+              <h4 style={{ color: '#ffffff', fontSize: 16, fontWeight: 700, marginBottom: 16 }}>
+                Architecture & Standards
+              </h4>
+              <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: 13, lineHeight: 1.7, marginBottom: 12 }}>
+                Built on DuckDB high-concurrency analytical engine, FastAPI on AWS Lambda, CloudFront CDN edge distribution, and 4-tier LLM fallback chain.
+              </p>
+              <div style={{ display: 'inline-block', background: 'rgba(168,229,0,0.15)', color: 'var(--color-brand-lime)', padding: '6px 12px', borderRadius: 6, fontSize: 12, fontWeight: 600 }}>
+                Insights, never decisions.
+              </div>
             </div>
           </div>
+
           <div className="footer-bottom">
-            <p>© 2026 ClaimLens Nexus. All rights reserved.</p>
+            <p>© 2026 ClaimLens. Innovation Hackathon Submission.</p>
             <p className="disclaimer">
-              For demonstration purposes only. Synthetic data does not represent real individuals or organizations.
+              Built for demonstration purposes. Synthetic policy and claims data calibrated against IRDAI industry statistics.
             </p>
           </div>
         </div>

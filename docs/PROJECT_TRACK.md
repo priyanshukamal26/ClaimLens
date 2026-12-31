@@ -15,7 +15,7 @@
 [x] Backend (FastAPI + 12 endpoints running)
 [x] Frontend (React/Vite/CSS operational)
 [x] Anomaly detection (3-layer integrated)
-[x] Ask ClaimLens agent pipeline (Guarded & functioning)
+[x] Ask GoodMan agent pipeline (Guarded & functioning)
 [x] CI/CD (GitHub Actions created for backend tests and frontend build)
 [x] Testing (25-case hostile-SQL suite passing)
 [ ] AWS deployment (PENDING MANUAL USER ACTION)

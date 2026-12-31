@@ -1,4 +1,4 @@
-# API.md — ClaimLens Nexus API Reference
+# API.md — GoodMan Nexus API Reference
 
 All endpoints are served by the FastAPI backend at `/api/*`. See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full system diagram.
 
@@ -88,7 +88,7 @@ All endpoints are served by the FastAPI backend at `/api/*`. See [ARCHITECTURE.m
 
 ---
 
-## Ask ClaimLens (FR-004)
+## Ask GoodMan (FR-004)
 
 ### `POST /api/ask`
 | Field | Value |

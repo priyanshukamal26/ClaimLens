@@ -140,6 +140,10 @@ def get_duckdb_connection() -> duckdb.DuckDBPyConnection:
     global _duckdb_conn
     if _duckdb_conn is None:
         _duckdb_conn = duckdb.connect(str(DUCKDB_PATH), read_only=_duckdb_readonly)
+        try:
+            _duckdb_conn.execute("SET home_directory = '/tmp'")
+        except Exception:
+            pass
         if _duckdb_readonly:
             # Security hardening: disable external access on the read-only connection
             _duckdb_conn.execute("SET enable_external_access = false")
@@ -161,9 +165,27 @@ def init_duckdb_from_sqlite():
         _duckdb_conn.close()
         _duckdb_conn = None
 
+    # Check if analytics database is already seeded with data
+    if DUCKDB_PATH.exists() and DUCKDB_PATH.stat().st_size > 100000:
+        try:
+            test_conn = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+            test_conn.execute("SELECT COUNT(*) FROM claims")
+            count = test_conn.fetchone()[0]
+            test_conn.close()
+            if count > 0:
+                print(f"DuckDB analytics layer already populated ({count} claims). Skipping SQLite re-sync.")
+                _duckdb_readonly = True
+                _duckdb_conn = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+                _duckdb_conn.execute("SET home_directory = '/tmp'")
+                _duckdb_conn.execute("SET enable_external_access = false")
+                return
+        except Exception as e:
+            print(f"DuckDB existing check error: {e}")
+
     # Open writable connection with external access enabled for data loading
     _duckdb_readonly = False
     loader_conn = duckdb.connect(str(DUCKDB_PATH), read_only=False)
+    loader_conn.execute("SET home_directory = '/tmp'")
 
     # Attach SQLite as a source and copy tables
     sqlite_path_str = str(SQLITE_DB_PATH).replace("\\", "/")
@@ -180,6 +202,7 @@ def init_duckdb_from_sqlite():
     # Reopen as read-only with external access disabled (security hardening)
     _duckdb_readonly = True
     _duckdb_conn = duckdb.connect(str(DUCKDB_PATH), read_only=True)
+    _duckdb_conn.execute("SET home_directory = '/tmp'")
     _duckdb_conn.execute("SET enable_external_access = false")
 
 

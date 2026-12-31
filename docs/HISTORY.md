@@ -5,7 +5,7 @@ Append-only. Never delete an entry; mark superseded entries `DEPRECATED` instead
 ---
 
 ### 2026-09-21 — PS-compliance review performed
-**Event:** Full line-by-line comparison of the ClaimLens Nexus plan (all 697 lines, including previously-truncated sections) against the "Insurance Insight Nexus" (Track 2) problem statement.
+**Event:** Full line-by-line comparison of the GoodMan Nexus plan (all 697 lines, including previously-truncated sections) against the "Insurance Insight Nexus" (Track 2) problem statement.
 **Outcome:** Strong match — every stated PS requirement mapped to a named feature. Plan assessed as engaging with the PS's actual wording, not a generic template.
 **Findings that exceed the PS ask:** held-out fraud pattern (P4) evaluation, SQL-injection defense-in-depth (read-only DuckDB + sqlglot allowlist + 25-case hostile-query CI suite), interview-prep document anticipating judge questions.
 **Risks identified (see KNOWN_ISSUES_RISKS.md for current status):** time budget, single-point-of-failure team structure, AWS free-tier/account risk, deferred dataset licensing, LLM rate-limit dependency, scope-vs-differentiation trade-off under Cut Levels.
@@ -28,7 +28,7 @@ Append-only. Never delete an entry; mark superseded entries `DEPRECATED` instead
 
 ### 2026-09-22 — Core MVP Implementation Complete
 **Event:** Full implementation of Phase 4 (Backend APIs), Phase 5 (Anomaly Detection Pipeline), Phase 6 (AI Agent Chain), and Phase 2 (Frontend Shell & Design System).
-**Outcome:** The application is now running locally. Synthetic data generation (5k policies, 8k claims, 5% fraud) runs successfully. The 3-layer anomaly detection (Rules, Isolation Forest, Louvain Graph) successfully scores claims. The Ask ClaimLens 4-stage LLM fallback chain is fully wired with `sqlglot` guarding and deterministic fallback queries.
+**Outcome:** The application is now running locally. Synthetic data generation (5k policies, 8k claims, 5% fraud) runs successfully. The 3-layer anomaly detection (Rules, Isolation Forest, Louvain Graph) successfully scores claims. The Ask GoodMan 4-stage LLM fallback chain is fully wired with `sqlglot` guarding and deterministic fallback queries.
 **Important Fixes:** 
 1. Fixed DuckDB permissions (ADR-002) to strictly toggle external access during data load, hardening the analytics layer. 
 2. Standardized date parsing across SQLite and DuckDB by using `substr(date, 1, 7)` for monthly groupings instead of `strftime`, preventing strict typing errors.
@@ -36,7 +36,7 @@ Append-only. Never delete an entry; mark superseded entries `DEPRECATED` instead
 
 ### 2026-09-22 — Wise-Inspired Landing Page Added
 **Event:** Added a public-facing landing page (Phase 7 Polish) inspired by the Wise.com aesthetic.
-**Outcome:** Refactored React routing to isolate the authenticated dashboard (`/app/*`) from the public landing page (`/`). The landing page features a hero widget, value prop grid, and zig-zag highlights utilizing the ClaimLens design tokens.
+**Outcome:** Refactored React routing to isolate the authenticated dashboard (`/app/*`) from the public landing page (`/`). The landing page features a hero widget, value prop grid, and zig-zag highlights utilizing the GoodMan design tokens.
 **Status:** CONFIRMED.
 
 ---

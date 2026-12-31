@@ -10,7 +10,7 @@ The original plan defines its own Cut Levels for exactly this purpose. This file
 - Executive Overview (trends by line & state)
 - Full three-layer anomaly detection incl. held-out pattern eval (P4)
 - Ranked review queue + gain chart + Morning Brief
-- Ask ClaimLens full agent chain + 10 golden queries
+- Ask GoodMan full agent chain + 10 golden queries
 - Insight vs Decision UI + Decision Log
 - Analytics page
 - District-level PMFBY panel
@@ -38,14 +38,14 @@ Demonstrate cloud-native trend analysis, unusual-pattern detection, and natural-
 ## MVP user journey (ASSUMED shape, based on named features — exact flow PENDING original plan)
 1. Land on Executive Overview → see trend summary
 2. See ranked review queue of flagged claims (INSIGHT-badged)
-3. Ask a natural-language question via Ask ClaimLens → get a narrated, SQL-transparent answer
+3. Ask a natural-language question via Ask GoodMan → get a narrated, SQL-transparent answer
 4. Review Morning Brief for a synthesized daily summary
 5. Any action taken on a flagged item routes to the Decision Log, not an automated resolution
 
 ## MVP pages (confirmed to exist by name; full inventory PENDING)
 - Executive Overview
 - Review queue / ranked queue view
-- Ask ClaimLens (NL query interface)
+- Ask GoodMan (NL query interface)
 - Decision Log
 
 ## MVP backend capabilities

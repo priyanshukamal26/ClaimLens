@@ -6,7 +6,6 @@ Per ADR-001: catches statistical outliers that interpretable rules miss.
 """
 
 import numpy as np
-from sklearn.ensemble import IsolationForest
 from datetime import datetime
 
 
@@ -19,6 +18,12 @@ def run_isolation_forest(claims: list[dict], policies: list[dict]) -> dict[str, 
     """
     if not claims:
         return {}
+
+    try:
+        from sklearn.ensemble import IsolationForest
+    except ImportError:
+        # Graceful fallback if scikit-learn is omitted in lightweight serverless packages
+        return {claim["claim_id"]: 0.0 for claim in claims}
 
     policy_map = {p["policy_id"]: p for p in policies}
 

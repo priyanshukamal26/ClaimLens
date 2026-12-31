@@ -2,7 +2,7 @@
 
 ## Core Strategy
 
-ClaimLens Nexus relies heavily on the `pytest` framework for backend verification. Given the AI-driven nature of the application, our testing strategy prioritizes **Security** and **Deterministic Output**.
+GoodMan Nexus relies heavily on the `pytest` framework for backend verification. Given the AI-driven nature of the application, our testing strategy prioritizes **Security** and **Deterministic Output**.
 
 We do not currently write unit tests for the LLM output itself (as LLMs are non-deterministic), but we *do* rigorously test the guardrails surrounding the LLM.
 

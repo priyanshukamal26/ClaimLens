@@ -9,7 +9,7 @@ Requirements below are sourced from the PS-compliance review's line-by-line comp
 | FR-001 | Cloud-native platform, sample insurance data | CONFIRMED — Strong | S3/CloudFront/Lambda/DynamoDB + ingestion pipeline for policies, claims, hospitals, garages, agents |
 | FR-002 | Analyze trends | CONFIRMED | Executive Overview: monthly claims/premium/loss ratio by line of business & state |
 | FR-003 | Identify unusual patterns | CONFIRMED — Strong | Three-layer detection: rules engine + Isolation Forest + graph/Louvain community detection |
-| FR-004 | Ask natural-language questions | CONFIRMED — Strong | "Ask ClaimLens" pipeline: router → planner → SQL writer → guard → verifier → narrator, with 10 golden queries as deterministic fallback |
+| FR-004 | Ask natural-language questions | CONFIRMED — Strong | "Ask GoodMan" pipeline: router → planner → SQL writer → guard → verifier → narrator, with 10 golden queries as deterministic fallback |
 | FR-005 | Faster decision-making | CONFIRMED | Ranked review queue + gain chart + Morning Brief |
 | FR-006 | Synthetic data; insights ≠ decisions must be clearly distinguished | CONFIRMED — Standout feature | INSIGHT/DECISION badges, separate Decision Log, banner copy on every alert — first-class design constraint, not a disclaimer |
 | FR-007 | Suggested scope: dashboards, analytics, anomaly detection, fraud indicators, NL exploration, AI summaries | CONFIRMED — All present | Each has a named feature and named UI page |
